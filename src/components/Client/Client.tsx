@@ -1,26 +1,27 @@
 'use client';
 
+import { QueryButton, ResultDisplay } from '../Server';
 import { AutoRefreshBlockHeight } from './components';
-import { QueryButton, ResultDisplay, useQueryData } from '../QuerySection';
+import { useQueryData } from './hooks';
 
-export const ClientSection = () => {
+export const Client = () => {
   const chainStatus = useQueryData('status');
   const blockHeight = useQueryData('block');
   const validators = useQueryData('validators');
   const netInfo = useQueryData('net_info');
 
   return (
-    <div className="min-h-screen p-8">
       <main className="flex flex-col items-center gap-8">
         <section className="text-center w-full max-w-4xl">
-          <h2 className="text-xl font-bold mb-4">Client-Side Chain Queries</h2>
-                  <AutoRefreshBlockHeight />
-
+          <h2 className="text-xl font-bold mb-4">Client-Side</h2>
+          <AutoRefreshBlockHeight />
+        </section>
+        <section className="text-center w-full max-w-4xl">
           <div className="flex flex-wrap gap-4 justify-center mb-8">
-            <QueryButton onClick={chainStatus.fetchData} label="Query Chain Status" />
-            <QueryButton onClick={blockHeight.fetchData} label="Query Latest Block" />
-            <QueryButton onClick={validators.fetchData} label="Query Validators" />
-            <QueryButton onClick={netInfo.fetchData} label="Query Network Info" />
+            <QueryButton onClick={chainStatus.fetchData} label="GET Chain Status" />
+            <QueryButton onClick={blockHeight.fetchData} label="GET Latest Block" />
+            <QueryButton onClick={validators.fetchData} label="GET Validators" />
+            <QueryButton onClick={netInfo.fetchData} label="GET Network Info" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
@@ -30,15 +31,6 @@ export const ClientSection = () => {
             <ResultDisplay title="Network Info" data={netInfo.data} show={netInfo.show} />
           </div>
         </section>
-        <a
-          className="rounded-full bg-black text-white px-4 py-2 hover:bg-gray-800 transition-colors"
-          href="https://nextjs.org/docs"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Read Docs
-        </a>
       </main>
-    </div>
   );
 }; 
